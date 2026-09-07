@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habit Tracker - Productivité Quotidienne</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="theme-switch-wrapper">
+                <button id="theme-toggle" title="Changer de mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+            <h1>Habit Tracker</h1>
+            <div class="user-stats">
+                <div class="stat-item" title="Niveau actuel">
+                    <i class="fas fa-star"></i>
+                    <span id="user-level">Niveau 1</span>
+                </div>
+                <div class="stat-item" title="Série de jours">
+                    <i class="fas fa-fire"></i>
+                    <span id="user-streak">0 jours</span>
+                </div>
+            </div>
+            <div class="xp-container">
+                <div class="xp-bar" id="xp-progress"></div>
+                <span id="xp-text">0 / 500 XP</span>
+            </div>
+            <p id="current-date"></p>
+        </header>
+
+        <main class="dashboard">
+            <!-- Section Habitudes -->
+            <section class="habits-section">
+                <div class="card">
+                    <h2 id="habits-title">Mes Habitudes</h2>
+                    <div class="progress-container">
+                        <div class="progress-bar" id="today-progress"></div>
+                        <span id="progress-text">0%</span>
+                    </div>
+                    
+                    <form id="habit-form">
+                        <input type="text" id="habit-input" placeholder="Nouvelle habitude..." required maxlength="40">
+                        <button type="submit" title="Ajouter"><i class="fas fa-plus"></i></button>
+                    </form>
+
+                    <ul id="habits-list" class="habits-list">
+                        <!-- Les habitudes seront injectées ici -->
+                    </ul>
+
+                    <div class="finish-day-container">
+                        <button id="finish-day-btn" class="finish-day-btn">
+                            <i class="fas fa-check-double"></i> Terminer la journée
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section Calendrier Historique -->
+            <section class="history-section">
+                <div class="card">
+                    <div class="calendar-header">
+                        <button id="prev-month"><i class="fas fa-chevron-left"></i></button>
+                        <h2 id="calendar-month-year">Septembre 2026</h2>
+                        <button id="next-month"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                    
+                    <div class="calendar-grid-header">
+                        <span>Dim</span><span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span>
+                    </div>
+                    <div id="calendar-days" class="calendar-days">
+                        <!-- Les jours seront injectés ici -->
+                    </div>
+                    
+                    <div class="legend">
+                        <div class="legend-item"><span class="box green"></span> <span>Productif (≥70%)</span></div>
+                        <div class="legend-item"><span class="box yellow"></span> <span>Moins productif (<70%)</span></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <div id="video-overlay" class="video-overlay hidden">
+        <video id="celebration-video" src="Ronaldo suiii.mp4.mp4" playsinline preload="auto"></video>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
